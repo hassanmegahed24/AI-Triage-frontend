@@ -1270,3 +1270,291 @@ a {
   margin-top: 14px;
   background: var(--primary);
 }
+.pd-footer {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  padding: 12px 16px;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: center;
+}
+
+.pd-soap-btn {
+  background-color: #1e3a8a;
+  color: #fff;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.pd-soap-btn:hover {
+  background-color: #3348b5;
+}
+
+/* ===== SOAP Note Page ===== */
+.soap-main {
+  min-height: calc(100vh - 72px);
+  background: var(--bg);
+  padding: 32px 16px;
+  /* Remove .main styles */
+  display: block;
+  text-align: left;
+  /* Pad bottom to clear the sticky footer */
+  padding-bottom: 120px;
+}
+.soap-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.soap-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.06);
+  padding: 32px 40px;
+}
+
+/* --- Header --- */
+.soap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.soap-title {
+  margin: 0 0 4px;
+  font-size: 28px;
+  color: #111827;
+}
+.soap-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+.soap-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+.soap-header-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.soap-header-btn.edit {
+  background: var(--primary);
+  color: #fff;
+}
+.soap-header-btn.edit:hover {
+  background: var(--primary-strong);
+}
+.soap-header-btn.download,
+.soap-header-btn.re-record {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.soap-header-btn.download:hover,
+.soap-header-btn.re-record:hover {
+  background: #f9fafb;
+}
+
+.soap-disclaimer {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* --- Patient Info & Details Grid --- */
+.soap-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px 24px;
+}
+@media (min-width: 768px) {
+  .soap-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.soap-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 24px 0 12px;
+  color: #111827;
+  display: block;
+}
+.soap-info-grid .soap-section-title {
+  margin-top: 0; /* No top margin inside grid */
+}
+.soap-patient-box {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px 24px;
+  height: 100%; /* Make boxes same height */
+}
+@media (min-width: 768px) {
+  .soap-patient-box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.soap-patient-item label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.soap-patient-item span {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 500;
+}
+/* New Recording Details Box */
+.soap-details-box {
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%; /* Make boxes same height */
+}
+.soap-details-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.soap-details-item label {
+  font-size: 15px;
+  color: var(--muted);
+}
+.soap-details-item span {
+  font-size: 15px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --- Form --- */
+.soap-form {
+  margin-top: 16px;
+}
+.soap-section {
+  margin-top: 24px;
+}
+.soap-textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical; /* Allow user to resize vertically */
+  overflow: auto; /* THIS ADDS THE SCROLLBAR */
+  min-height: 150px; /* Minimum height */
+  max-height: 400px; /* Maximum height before scrolling */
+  background: #fafafa;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.soap-textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* --- Sticky Footer --- */
+.soap-footer {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #0f172a; /* Dark slate from patient detail panel */
+  padding: 16px 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+.soap-footer-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+.soap-footer-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.soap-footer-btn.cancel {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid #4b5563;
+}
+.soap-footer-btn.cancel:hover {
+  background: #1f2937;
+}
+.soap-footer-btn.save {
+  background: #fff;
+  color: #111827;
+  font-weight: 700;
+}
+.soap-footer-btn.save:hover {
+  background: #f0f0f0;
+}
+
+/* Style for read-only fields */
+.soap-textarea:read-only {
+  background: #fdfdfd;
+  color: #333;
+  cursor: default;
+}
+
+/* Flex container for section title and duplicate button */
+.soap-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  /* Make sure title doesn't add extra bottom margin */
+  margin-bottom: 12px;
+}
+.soap-section-header .soap-section-title {
+  margin: 0; /* Remove default margin */
+}
+
+/* Duplicate button style */
+.soap-duplicate-btn {
+  background: #f0f9ff;
+  color: var(--primary);
+  border: 1px solid #bde0fe;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  flex-shrink: 0; /* Prevent button from wrapping */
+}
+.soap-duplicate-btn:hover {
+  background: #e0f2fe;
+}
+
+/* Loading state style */
+.soap-loading {
+  text-align: center;
+  padding: 60px 40px;
+  font-size: 18px;
+  color: var(--muted);
+  font-weight: 500;
+}
+/* ===== End of SOAP Note Page ===== */
